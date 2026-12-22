@@ -41,7 +41,7 @@ button{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:point
 .ctl{padding-top:6px!important;padding-bottom:36px!important}
 @media(max-width:700px){#times{grid-template-columns:repeat(4,1fr)}#now{grid-template-columns:1fr;min-height:190px}#now p{grid-column:1}}
 </style>
-<div class="hero" id="hero" data-s="4">
+<div class="hero" id="hero" data-s="0">
 <header><h1>Christmas Eve in Finland</h1><p>In Finland the big day is December 24. It is quiet, candlelit and full of small rituals. Pick an hour and step into it.</p></header>
 <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A red Finnish cottage and a small log sauna in the snow, with the sky and lights changing by the hour">
 <defs><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7df0c0" stop-opacity="0"/><stop offset="1" stop-color="#7df0c0" stop-opacity=".6"/></linearGradient>
@@ -149,7 +149,7 @@ const S=[
 ["9 p.m.","Quiet, or heavy metal","Candles, a new book, a box of chocolates. In Lapland, maybe the northern lights.",["The evening winds down with books and board games. Some people go to a late church service. Some leave a little food out for the household elf, the <i>tonttu</i>, who looks after the house and the sauna.","Finland being Finland, there is also <i>Raskasta Joulua</i>, \"Heavy Christmas\", where metal singers perform traditional carols. This year it's on TV at nine."],"Hiljaisuus","HIL-yai-soos","Silence. On this night, a compliment."]];
 $("times").innerHTML=S.map((s,i)=>`<button type="button" id="t${i}">${s[0]}</button>`).join("");
 const go=i=>{$("hero").dataset.s=i;[...$("times").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));const s=S[i];$("now").innerHTML=`<b>${s[0]}</b><h3>${s[1]}</h3><p>${s[2]} <a href="#stop-${i}">Read the story</a></p>`};
-[...$("times").children].forEach((b,i)=>b.onclick=()=>go(i));go(4);
+[...$("times").children].forEach((b,i)=>b.onclick=()=>go(i));go(0);
 $("stops").innerHTML=S.map((s,i)=>`<article class="stop" id="stop-${i}"><time>${s[0]}</time><div><h3>${s[1]}</h3>${s[3].map(p=>`<p>${p}</p>`).join("")}</div><div class="say"><b lang="fi">${s[4]}</b><p>${s[5]}</p><p>${s[6]}</p></div></article>`).join("");
 const M=[
 ["Varpunen jouluaamuna","The Sparrow on Christmas Morning","A girl feeds a hungry sparrow, who turns out to be her little brother who died. The poet, Zachris Topelius, had lost his own young son. In 2016 Finns voted it their most beautiful Christmas song."],
