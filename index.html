@@ -86,7 +86,8 @@ button{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;cursor:point
 @media(max-width:700px){.live>div{grid-template-columns:1fr}}
 </style>
 <section class="band live"><div><div><strong id="count">Noon, December 24</strong><p id="countl">The Declaration of Christmas Peace, Turku</p></div>
-<div><p>Watch it with the Finns: Yle streams it worldwide, free, from 11:55 a.m. Finnish time. That's 4:55 a.m. Eastern, so it's one for early risers and insomniacs.</p><p><a href="https://areena.yle.fi/tv">Open Yle Areena</a></p></div></div></section>
+<div id="after" hidden><p>Missed it? You can still watch declarations from years past, bells, parchment and all.</p><p><a href="https://www.youtube.com/playlist?list=PLIpnHycxPdqnC45hb_4XbZ6a7tA9wVhDq">Watch on YouTube</a></p></div>
+<div id="before"><p>Watch it with the Finns: Yle streams it worldwide, free, from 11:55 a.m. Finnish time. That's 4:55 a.m. Eastern, so it's one for early risers and insomniacs.</p><p><a href="https://areena.yle.fi/tv">Open Yle Areena</a></p></div></div></section>
 
 <style>
 .stop{display:grid;grid-template-columns:130px minmax(0,1.6fr) minmax(0,1fr);gap:8px 36px;padding:30px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
@@ -170,6 +171,11 @@ const Q=[
 $("quiz").innerHTML=Q.map((q,i)=>`<fieldset><legend>${q[0]}</legend><div class="op">${q[1].map((o,j)=>`<button type="button" id="q${i}-${j}">${o}</button>`).join("")}</div><p id="a${i}" aria-live="polite"></p></fieldset>`).join("");
 let done=0,right=0;
 Q.forEach((q,i)=>q[1].forEach((o,j)=>$(`q${i}-${j}`).onclick=e=>{q[1].forEach((_,k)=>{$(`q${i}-${k}`).disabled=true});$(`q${i}-${q[2]}`).classList.add("ok");const ok=j===q[2];if(!ok)e.currentTarget.classList.add("no");$(`a${i}`).textContent=(ok?"Right. ":"Not quite. ")+q[3];done++;right+=ok;if(done===Q.length)$("score").textContent=`${right} out of ${Q.length}. `+(right>=4?"You may stay for the ham.":"Have some more porridge and try the page again.")}));
-const tick=()=>{const n=new Date();let y=n.getUTCFullYear(),t=Date.UTC(y,11,24,10);if(n>t+18e5)t=Date.UTC(++y,11,24,10);const m=Math.ceil((t-n)/6e4);if(m<=5){$("count").textContent="Happening now";return}const d=Math.floor(m/1440),h=Math.floor(m%1440/60),k=(v,w)=>v+" "+w+(v===1?"":"s");$("count").textContent=d?k(d,"day")+", "+k(h,"hour"):k(h,"hour")+", "+k(m%60,"minute");$("countl").textContent="until the Declaration of Christmas Peace in Turku, noon Finnish time on December 24"};
+const tick=()=>{const n=new Date(),y=n.getUTCFullYear(),t=Date.UTC(y,11,24,10),say=(a,b)=>{$("count").textContent=a;$("countl").textContent=b};
+const declared=n>t+18e5||n<Date.UTC(y,0,13,22);$("before").hidden=declared;$("after").hidden=!declared;
+if(declared)return say("Christmas Peace is declared","Read from the balcony in Turku at noon on December 24. Now everyone can slow down.");
+if(n<Date.UTC(y,11,1))return say("Noon, December 24","The Declaration of Christmas Peace, Turku");
+const m=Math.ceil((t-n)/6e4);if(m<=5)return say("Happening now","The Declaration of Christmas Peace, Turku");
+const d=Math.floor(m/1440),h=Math.floor(m%1440/60),k=(v,w)=>v+" "+w+(v===1?"":"s");say(d?k(d,"day")+", "+k(h,"hour"):k(h,"hour")+", "+k(m%60,"minute"),"until the Declaration of Christmas Peace in Turku, noon Finnish time on December 24")};
 tick();setInterval(tick,3e4);
 }</script></body></html>
